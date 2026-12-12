@@ -1,0 +1,8 @@
+// Kapitel 17: ein Tag in einem kleinen Haus (1 s = 12 min, der Tag dauert zwei Minuten)
+Bridge virtualdevice:gateway:alltag "Alltag" [ updateInterval=2, timeFactor=720, startTime="2026-10-12T05:30", seed=17 ] {
+    Thing light      wohnzimmer  "Licht Wohnzimmer"   [ maxLoad=12 ]
+    Thing light      schlafzimmer "Licht Schlafzimmer" [ maxLoad=8 ]
+    Thing shutter    wohnzimmer  "Rollladen Wohnzimmer" [ travelTime=20 ]
+    Thing shutter    schlafzimmer "Rollladen Schlafzimmer" [ travelTime=20 ]
+    Thing thermostat wohnzimmer  "Thermostat Wohnzimmer" [ setpoint=17 ]
+}

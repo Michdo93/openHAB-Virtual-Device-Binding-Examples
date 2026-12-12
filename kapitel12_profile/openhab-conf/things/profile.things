@@ -1,0 +1,13 @@
+// Kapitel 12: zwei gleich konfigurierte Häuser mit festem Startwert und eines mit wechselndem
+Bridge virtualdevice:gateway:a "Haus A" [ updateInterval=5, timeFactor=60, startTime="2026-04-01T06:00", seed=42 ] {
+    Thing motion  flur    "Bewegung Flur A" [ changeRate=40, holdTime=300 ]
+    Thing meter   zaehler "Zähler A"
+}
+Bridge virtualdevice:gateway:b "Haus B" [ updateInterval=5, timeFactor=60, startTime="2026-04-01T06:00", seed=42 ] {
+    Thing motion  flur    "Bewegung Flur B" [ changeRate=40, holdTime=300 ]
+    Thing meter   zaehler "Zähler B"
+}
+Bridge virtualdevice:gateway:c "Haus C" [ updateInterval=5, timeFactor=60, startTime="2026-04-01T06:00", seed=0 ] {
+    Thing motion  flur    "Bewegung Flur C" [ changeRate=40, holdTime=300 ]
+    Thing meter   zaehler "Zähler C"
+}

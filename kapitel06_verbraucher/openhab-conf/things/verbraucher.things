@@ -1,0 +1,6 @@
+// Kapitel 6: Steckdosen mit Verbrauchern
+Bridge virtualdevice:gateway:kueche "Küche und Hauswirtschaft" [ updateInterval=2 ] {
+    Thing plug kaffee   "Kaffeemaschine"   [ ratedPower=1200 ]
+    Thing plug waschm   "Waschmaschine"    [ ratedPower=2000 ]
+    Thing plug fernseher "Fernseher"       [ ratedPower=90 ]
+}

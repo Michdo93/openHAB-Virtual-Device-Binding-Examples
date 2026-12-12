@@ -1,0 +1,7 @@
+Bridge virtualdevice:gateway:gruppe3 "Praktikum Gruppe 3" [ updateInterval=10, seed=103 ] {
+    Thing light licht "Deckenlicht Gruppe 3" [ maxLoad=12 ]
+    Thing thermostat heizung "Thermostat Gruppe 3" [ setpoint=21 ]
+    Thing contact fenster "Fenster Gruppe 3"
+    Thing motion bewegung "Bewegungsmelder Gruppe 3" [ holdTime=60 ]
+    Thing sensor klima "Raumklima Gruppe 3"
+}

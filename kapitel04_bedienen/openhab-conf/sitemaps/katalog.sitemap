@@ -1,0 +1,28 @@
+sitemap katalog label="Virtuelles Haus" {
+    Frame label="Simulation" {
+        Text item=Sim_Zeit
+        Text item=Sim_Aussen
+    }
+    Frame label="Wohnzimmer und Küche" {
+        Switch  item=Licht_Schalter
+        Slider  item=Licht_Dimmer
+        Text    item=Licht_Leistung
+        Switch  item=Kaffee_Schalter
+        Text    item=Kaffee_Leistung
+        Switch  item=Kueche_Rollladen
+    }
+    Frame label="Bad" {
+        Setpoint item=Bad_Soll minValue=5 maxValue=30 step=0.5
+        Text     item=Bad_Ist
+        Text     item=Bad_Ventil
+    }
+    Frame label="Sicherheit und Klima" {
+        Text item=Haustuer
+        Text item=Flur_Bewegung
+        Text item=Buero_CO2
+    }
+    Frame label="Energie" {
+        Text item=Haus_Last
+        Text item=PV_Leistung
+    }
+}

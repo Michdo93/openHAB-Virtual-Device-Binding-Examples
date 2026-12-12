@@ -1,0 +1,27 @@
+// Kapitel 18: Lastabwurf und PV-Überschuss
+val double ANSCHLUSS_W = 13000.0   // was der Hausanschluss dauerhaft hergibt
+
+rule "Lastabwurf"
+when
+    Item gVerbrauch changed
+then
+    val gesamt = (gVerbrauch.state as QuantityType<Number>).doubleValue
+    if (gesamt > ANSCHLUSS_W && Wallbox.state == ON) {
+        Wallbox.sendCommand(OFF)
+        logWarn("last", "{} W über dem Anschluss – Wallbox pausiert", Math.round(gesamt))
+    }
+end
+
+rule "Wäsche mit PV-Überschuss"
+when
+    Item PV_Leistung changed
+then
+    if (Waesche_Wartet.state != ON || Waschmaschine.state == ON) return;
+    val pv = (PV_Leistung.state as QuantityType<Number>).doubleValue
+    val last = (Haus_Last.state as QuantityType<Number>).doubleValue
+    if (pv - last > 2500) {
+        Waschmaschine.sendCommand(ON)
+        Waesche_Wartet.postUpdate(OFF)
+        logInfo("last", "PV-Überschuss {} W – Waschmaschine startet", Math.round(pv - last))
+    }
+end

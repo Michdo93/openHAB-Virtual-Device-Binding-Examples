@@ -1,0 +1,6 @@
+// Kapitel 14: Geräte, die ausfallen können
+Bridge virtualdevice:gateway:stoer "Störungen" [ updateInterval=5, timeFactor=60, seed=4 ] {
+    Thing sensor  wohnzimmer "Klima Wohnzimmer"  [ failureRate=15, failureDuration=600 ]
+    Thing light   decke      "Deckenlicht"
+    Thing plug    kuehlschrank "Kühlschrank"     [ ratedPower=120 ]
+}

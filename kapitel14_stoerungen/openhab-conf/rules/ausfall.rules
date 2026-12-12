@@ -1,0 +1,22 @@
+// Kapitel 14: auf Ausfälle reagieren
+rule "Sensor ausgefallen"
+when
+    Thing "virtualdevice:sensor:stoer:wohnzimmer" changed
+then
+    val status = getThingStatusInfo("virtualdevice:sensor:stoer:wohnzimmer")
+    logWarn("ausfall", "Klimasensor Wohnzimmer: {} ({})", status.getStatus(), status.getDescription())
+end
+
+rule "Kühlschrank ohne Strom"
+when
+    Thing "virtualdevice:plug:stoer:kuehlschrank" changed to OFFLINE
+then
+    logWarn("ausfall", "Kühlschrank meldet sich nicht mehr – bitte prüfen")
+end
+
+rule "Gateway weg"
+when
+    Thing "virtualdevice:gateway:stoer" changed
+then
+    logWarn("ausfall", "Gateway: {}", getThingStatusInfo("virtualdevice:gateway:stoer").getStatus())
+end

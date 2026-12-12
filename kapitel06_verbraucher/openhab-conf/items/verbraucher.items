@@ -1,0 +1,12 @@
+// Kapitel 6: Steckdosen, Leistung, Energie und Programmablauf
+Switch        Kaffee_Schalter  "Kaffeemaschine"                { channel="virtualdevice:plug:kueche:kaffee:power" }
+Number:Power  Kaffee_Leistung  "Kaffeemaschine [%.0f W]"       { channel="virtualdevice:plug:kueche:kaffee:load" }
+Number:Energy Kaffee_Energie   "Kaffeemaschine [%.3f kWh]"     { channel="virtualdevice:plug:kueche:kaffee:energy" }
+
+Switch        Wasch_Steckdose  "Waschmaschine Heizung"         { channel="virtualdevice:plug:kueche:waschm:power" }
+Number:Power  Wasch_Leistung   "Waschmaschine [%.0f W]"        { channel="virtualdevice:plug:kueche:waschm:load" }
+Switch        Wasch_Start      "Waschprogramm starten"
+String        Wasch_Phase      "Phase [%s]"
+
+Switch        TV_Schalter      "Fernseher"                     { channel="virtualdevice:plug:kueche:fernseher:power" }
+Number:Power  TV_Leistung      "Fernseher [%.0f W]"            { channel="virtualdevice:plug:kueche:fernseher:load" }

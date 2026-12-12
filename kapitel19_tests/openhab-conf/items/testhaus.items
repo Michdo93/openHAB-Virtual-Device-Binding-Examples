@@ -1,0 +1,10 @@
+// Kapitel 19: Items des Testhauses
+Switch  Flur_Bewegung    "Bewegung Flur"     { channel="virtualdevice:motion:test:flur:motion" }
+Switch  Flur_Ausloesen   "Bewegung auslösen" { channel="virtualdevice:motion:test:flur:control" }
+Switch  Flur_Licht       "Flurlicht"         { channel="virtualdevice:light:test:flur:power" }
+Contact WZ_Fenster       "Fenster [%s]"      { channel="virtualdevice:contact:test:fenster:state" }
+Switch  WZ_FensterTest   "Fenster öffnen"    { channel="virtualdevice:contact:test:fenster:control" }
+Switch  WZ_FensterAuf    "Fenster-auf-Erkennung" { channel="virtualdevice:thermostat:test:wohnzimmer:windowOpen" }
+Dimmer  WZ_Ventil        "Ventil [%d %%]"    { channel="virtualdevice:thermostat:test:wohnzimmer:valve" }
+Switch  Kuehlschrank_Defekt "Kühlschrank defekt" { channel="virtualdevice:plug:test:kuehlschrank:fault" }
+String  Stoermeldung     "Störung [%s]"

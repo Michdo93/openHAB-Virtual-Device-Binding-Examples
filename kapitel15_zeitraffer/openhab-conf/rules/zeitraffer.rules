@@ -1,0 +1,14 @@
+// Kapitel 15: zeitgesteuerte Regeln im Zeitraffer an der Simulationszeit ausrichten
+var int letzteStunde = -1
+
+rule "Stundenwechsel der Simulation"
+when
+    Item Sim_Zeit changed
+then
+    val stunde = (Sim_Zeit.state as DateTimeType).getZonedDateTime(java.time.ZoneId.systemDefault).getHour
+    if (stunde != letzteStunde) {
+        letzteStunde = stunde
+        if (stunde == 7)  logInfo("zeitraffer", "07:00 simuliert – Morgenroutine")
+        if (stunde == 22) logInfo("zeitraffer", "22:00 simuliert – Nachtabsenkung")
+    }
+end

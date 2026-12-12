@@ -1,0 +1,5 @@
+// Kapitel 7: Thermostat und Fensterkontakt im Wohnzimmer, ein kalter Januartag im Zeitraffer
+Bridge virtualdevice:gateway:winter "Wintertag" [ updateInterval=5, timeFactor=120, startTime="2026-01-15T07:00", outdoorMean=0, outdoorAmplitude=4, seed=11 ] {
+    Thing thermostat wohnzimmer "Thermostat Wohnzimmer" [ setpoint=21, insulation="NORMAL", heaterPower=4 ]
+    Thing contact    fenster    "Fenster Wohnzimmer"
+}

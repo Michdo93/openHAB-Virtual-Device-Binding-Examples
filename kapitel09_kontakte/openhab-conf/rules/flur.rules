@@ -1,0 +1,14 @@
+// Kapitel 9: Licht nach Bewegung, Meldung bei offener Haustür
+rule "Flurlicht nach Bewegung"
+when
+    Item Flur_Bewegung changed
+then
+    Flur_Licht.sendCommand(Flur_Bewegung.state.toString)
+end
+
+rule "Haustür geöffnet"
+when
+    Item Haustuer changed to OPEN
+then
+    logInfo("eingang", "Haustür wurde geöffnet")
+end

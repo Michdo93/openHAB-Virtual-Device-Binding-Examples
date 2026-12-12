@@ -1,0 +1,29 @@
+# Kapitel 16: Beschreibung eines Hauses – daraus erzeugt haus.py Things und Items
+haus:
+  id: muster
+  name: Musterhaus
+  gateway: { updateInterval: 10, timeFactor: 60, seed: 16 }
+  energie:
+    zaehler: { annualConsumption: 4200 }
+    pv: { peakPower: 8.5 }
+  etagen:
+    - id: EG
+      name: Erdgeschoss
+      raeume:
+        - id: Wohnzimmer
+          geraete: [licht, thermostat, rollladen, sensor, fenster]
+        - id: Kueche
+          name: Küche
+          geraete: [licht, rollladen, steckdose]
+        - id: Flur
+          geraete: [licht, bewegung, haustuer]
+    - id: OG
+      name: Obergeschoss
+      raeume:
+        - id: Schlafzimmer
+          geraete: [licht, thermostat, rollladen, fenster]
+        - id: Bad
+          geraete: [licht, thermostat, sensor]
+        - id: Buero
+          name: Büro
+          geraete: [licht, thermostat, sensor, steckdose]

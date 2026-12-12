@@ -1,0 +1,9 @@
+// Kapitel 22: dasselbe Wohnzimmer – erst virtuell, später mit echten Geräten
+Bridge virtualdevice:gateway:haus "Virtuelles Haus" [ updateInterval=10 ] {
+    Thing light      wohnzimmer "Deckenlicht Wohnzimmer" [ maxLoad=12 ]
+    Thing thermostat wohnzimmer "Thermostat Wohnzimmer"
+}
+
+// Später: echte Geräte, z. B. eine Shelly-Lampe und ein HomematicIP-Thermostat.
+// Nur die Things und die Channel-Verknüpfungen der Items ändern sich.
+// Thing shelly:shellybulbduo:wohnzimmer "Deckenlicht Wohnzimmer" [ deviceIp="192.0.2.20" ]

@@ -1,0 +1,6 @@
+// Kapitel 8: Rollläden und PV-Anlage als Sonnensensor, ein Sommertag im Zeitraffer
+Bridge virtualdevice:gateway:sommer "Sommertag" [ updateInterval=5, timeFactor=120, startTime="2026-07-01T09:00", seed=5 ] {
+    Thing shutter wohnzimmer "Rollladen Wohnzimmer" [ travelTime=20 ]
+    Thing shutter kueche     "Rollladen Küche"      [ travelTime=15 ]
+    Thing pv      dach       "PV-Anlage"            [ peakPower=9.8 ]
+}

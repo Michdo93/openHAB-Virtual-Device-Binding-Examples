@@ -1,0 +1,7 @@
+// Kapitel 8: Rollläden und Sonnenleistung
+DateTime      Sim_Zeit        "Simulationszeit [%1$tH:%1$tM]" { channel="virtualdevice:gateway:sommer:simulationTime" }
+Group:Rollershutter gRollladen "Rollläden"
+Rollershutter WZ_Rollladen    "Wohnzimmer [%d %%]" (gRollladen) { channel="virtualdevice:shutter:sommer:wohnzimmer:position" }
+Rollershutter Kueche_Rollladen "Küche [%d %%]"     (gRollladen) { channel="virtualdevice:shutter:sommer:kueche:position" }
+Number:Power  PV_Leistung     "PV [%.0f W]"                     { channel="virtualdevice:pv:sommer:dach:load" }
+Switch        Beschattung     "Beschattung aktiv"

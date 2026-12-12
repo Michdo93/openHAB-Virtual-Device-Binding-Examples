@@ -1,0 +1,22 @@
+// Kapitel 18: Einbruch und Gefahrenmelder
+rule "Einbruch"
+when
+    Member of gEinbruch changed to OPEN
+then
+    if (Alarm_Scharf.state == ON) {
+        Alarm_Meldung.postUpdate("Einbruch: " + triggeringItem.label)
+        logWarn("alarm", "EINBRUCH – {} geöffnet, Alarmanlage scharf", triggeringItem.label)
+        // echte Anlage: sendBroadcastNotification(...), Sirene, Licht an
+    }
+end
+
+rule "Rauch oder Wasser"
+when
+    Member of gGefahr changed to OPEN
+then
+    // Gefahrenmelder lösen immer aus – auch wenn die Alarmanlage nicht scharf ist
+    Alarm_Meldung.postUpdate("Gefahr: " + triggeringItem.label)
+    logWarn("alarm", "GEFAHR – {}", triggeringItem.label)
+    Wallbox.sendCommand(OFF)
+    Trockner.sendCommand(OFF)
+end

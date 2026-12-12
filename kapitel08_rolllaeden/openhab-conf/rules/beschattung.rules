@@ -1,0 +1,16 @@
+// Kapitel 8: Beschattung, wenn die Sonne kräftig scheint (PV-Leistung als Sonnensensor)
+rule "Beschattung nach Sonnenleistung"
+when
+    Item PV_Leistung changed
+then
+    val watt = (PV_Leistung.state as QuantityType<Number>).doubleValue
+    if (watt > 6000 && Beschattung.state != ON) {
+        Beschattung.postUpdate(ON)
+        gRollladen.members.forEach[ r | r.sendCommand(70) ]
+        logInfo("beschattung", "Sonne mit {} W: Rollläden auf 70 %", watt)
+    } else if (watt < 4000 && Beschattung.state == ON) {
+        Beschattung.postUpdate(OFF)
+        gRollladen.members.forEach[ r | r.sendCommand(UP) ]
+        logInfo("beschattung", "Sonne schwächer ({} W): Rollläden hoch", watt)
+    }
+end

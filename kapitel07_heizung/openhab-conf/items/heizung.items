@@ -1,0 +1,9 @@
+// Kapitel 7: Heizung mit Fensterkontakt
+DateTime           Sim_Zeit    "Simulationszeit [%1$tH:%1$tM]" { channel="virtualdevice:gateway:winter:simulationTime" }
+Number:Temperature Aussen      "Außen [%.1f °C]"               { channel="virtualdevice:gateway:winter:outdoorTemperature" }
+Number:Temperature WZ_Soll     "Soll [%.1f °C]"                { channel="virtualdevice:thermostat:winter:wohnzimmer:setpoint" }
+Number:Temperature WZ_Ist      "Ist [%.1f °C]"                 { channel="virtualdevice:thermostat:winter:wohnzimmer:temperature" }
+Dimmer             WZ_Ventil   "Ventil [%d %%]"                { channel="virtualdevice:thermostat:winter:wohnzimmer:valve" }
+Switch             WZ_FensterAuf "Fenster-auf-Erkennung"       { channel="virtualdevice:thermostat:winter:wohnzimmer:windowOpen" }
+Contact            WZ_Fenster  "Fenster [%s]"                  { channel="virtualdevice:contact:winter:fenster:state" }
+Switch             WZ_FensterTest "Fenster öffnen (Test)"      { channel="virtualdevice:contact:winter:fenster:control" }

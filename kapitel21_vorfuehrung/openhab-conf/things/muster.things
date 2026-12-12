@@ -1,0 +1,27 @@
+// erzeugt von haus.py aus der Beschreibung "Musterhaus"
+Bridge virtualdevice:gateway:muster "Musterhaus" [ updateInterval=10, timeFactor=60, seed=16 ] {
+    Thing light wohnzimmer_licht "Licht Wohnzimmer"
+    Thing thermostat wohnzimmer_thermostat "Thermostat Wohnzimmer"
+    Thing shutter wohnzimmer_rollladen "Rollladen Wohnzimmer"
+    Thing sensor wohnzimmer_sensor "Raumklima Wohnzimmer"
+    Thing contact wohnzimmer_fenster "Fenster Wohnzimmer"
+    Thing light kueche_licht "Licht Küche"
+    Thing shutter kueche_rollladen "Rollladen Küche"
+    Thing plug kueche_steckdose "Steckdose Küche"
+    Thing light flur_licht "Licht Flur"
+    Thing motion flur_bewegung "Bewegung Flur"
+    Thing contact flur_haustuer "Haustür Flur"
+    Thing light schlafzimmer_licht "Licht Schlafzimmer"
+    Thing thermostat schlafzimmer_thermostat "Thermostat Schlafzimmer"
+    Thing shutter schlafzimmer_rollladen "Rollladen Schlafzimmer"
+    Thing contact schlafzimmer_fenster "Fenster Schlafzimmer"
+    Thing light bad_licht "Licht Bad"
+    Thing thermostat bad_thermostat "Thermostat Bad"
+    Thing sensor bad_sensor "Raumklima Bad"
+    Thing light buero_licht "Licht Büro"
+    Thing thermostat buero_thermostat "Thermostat Büro"
+    Thing sensor buero_sensor "Raumklima Büro"
+    Thing plug buero_steckdose "Steckdose Büro"
+    Thing meter zaehler "Stromzähler" [ annualConsumption=4200 ]
+    Thing pv dach "PV-Anlage" [ peakPower=8.5 ]
+}

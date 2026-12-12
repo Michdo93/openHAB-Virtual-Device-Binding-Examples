@@ -1,0 +1,33 @@
+// Kapitel 11: Netzbezug, Einspeisung und ein einfacher Batteriespeicher (10 kWh, max. 5 kW)
+val double KAPAZITAET_WH = 10000.0
+val double MAX_W = 5000.0
+var double ladungWh = 2000.0
+var java.time.ZonedDateTime letzte = null
+
+rule "Energiebilanz"
+when
+    Item Sim_Zeit changed
+then
+    if (!(Haus_Last.state instanceof QuantityType) || !(PV_Leistung.state instanceof QuantityType)) return;
+    val zeit = (Sim_Zeit.state as DateTimeType).getZonedDateTime(java.time.ZoneId.systemDefault)
+    val double last = (Haus_Last.state as QuantityType<Number>).doubleValue
+    val double pv = (PV_Leistung.state as QuantityType<Number>).doubleValue
+    // Überschuss positiv, Mangel negativ
+    var double ueberschuss = pv - last
+    var double speicher = 0.0
+    if (letzte !== null) {
+        val double stunden = java.time.Duration.between(letzte, zeit).toMillis / 3600000.0
+        if (ueberschuss > 0) {
+            speicher = Math.min(Math.min(ueberschuss, MAX_W), (KAPAZITAET_WH - ladungWh) / stunden)
+        } else {
+            speicher = -Math.min(Math.min(-ueberschuss, MAX_W), ladungWh / stunden)
+        }
+        ladungWh = ladungWh + speicher * stunden
+    }
+    letzte = zeit
+    val double rest = ueberschuss - speicher
+    Speicher_Leistung.postUpdate(Math.round(speicher) + " W")
+    Speicher_SOC.postUpdate(Math.round(ladungWh / KAPAZITAET_WH * 100))
+    Netz_Einspeisung.postUpdate((if (rest > 0) Math.round(rest) else 0) + " W")
+    Netz_Bezug.postUpdate((if (rest < 0) Math.round(-rest) else 0) + " W")
+end

@@ -1,0 +1,22 @@
+// Kapitel 19: die Regeln, die getestet werden
+rule "Flurlicht nach Bewegung"
+when
+    Item Flur_Bewegung changed
+then
+    Flur_Licht.sendCommand(Flur_Bewegung.state.toString)
+end
+
+rule "Fenster offen: Heizung aus"
+when
+    Item WZ_Fenster changed
+then
+    WZ_FensterAuf.sendCommand(if (WZ_Fenster.state == OPEN) ON else OFF)
+end
+
+rule "Kühlschrank ausgefallen"
+when
+    Thing "virtualdevice:plug:test:kuehlschrank" changed
+then
+    val status = getThingStatusInfo("virtualdevice:plug:test:kuehlschrank").getStatus()
+    Stoermeldung.postUpdate(if (status.toString == "ONLINE") "keine" else "Kühlschrank " + status.toString)
+end

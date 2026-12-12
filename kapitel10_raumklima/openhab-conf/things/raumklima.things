@@ -1,0 +1,6 @@
+// Kapitel 10: Raumklima in drei Räumen, ein Arbeitstag im Zeitraffer (1 s = 6 min)
+Bridge virtualdevice:gateway:klima "Raumklima" [ updateInterval=5, timeFactor=360, startTime="2026-03-10T05:00", outdoorMean=6, outdoorAmplitude=5, seed=21 ] {
+    Thing sensor wohnzimmer "Klima Wohnzimmer" [ baseTemperature=21, baseHumidity=48 ]
+    Thing sensor buero      "Klima Büro"       [ baseTemperature=20.5, baseHumidity=45 ]
+    Thing sensor bad        "Klima Bad"        [ baseTemperature=23, baseHumidity=65 ]
+}

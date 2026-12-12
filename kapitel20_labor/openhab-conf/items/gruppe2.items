@@ -1,0 +1,10 @@
+Group G2 "Gruppe 2"
+Switch                 G2_Licht          "Licht" (G2) { channel="virtualdevice:light:gruppe2:licht:power" }
+Dimmer                 G2_Helligkeit     "Helligkeit [%d %%]" (G2) { channel="virtualdevice:light:gruppe2:licht:brightness" }
+Number:Temperature     G2_Soll           "Soll [%.1f °C]" (G2) { channel="virtualdevice:thermostat:gruppe2:heizung:setpoint" }
+Number:Temperature     G2_Ist            "Ist [%.1f °C]" (G2) { channel="virtualdevice:thermostat:gruppe2:heizung:temperature" }
+Contact                G2_Fenster        "Fenster [%s]" (G2) { channel="virtualdevice:contact:gruppe2:fenster:state" }
+Switch                 G2_Fenster_Test   "Fenster öffnen" (G2) { channel="virtualdevice:contact:gruppe2:fenster:control" }
+Switch                 G2_Bewegung       "Bewegung" (G2) { channel="virtualdevice:motion:gruppe2:bewegung:motion" }
+Switch                 G2_Bewegung_Test  "Bewegung auslösen" (G2) { channel="virtualdevice:motion:gruppe2:bewegung:control" }
+Number:Dimensionless   G2_CO2            "CO₂ [%d ppm]" (G2) { unit="ppm", channel="virtualdevice:sensor:gruppe2:klima:co2" }

@@ -1,0 +1,22 @@
+// Kapitel 18: Alarmanlage, Gefahrenmelder, Lastmanagement
+Group:Contact:OR(OPEN,CLOSED) gEinbruch "Türen [%s]"
+Group:Contact:OR(OPEN,CLOSED) gGefahr   "Gefahrenmelder [%s]"
+Contact Haustuer     "Haustür [%s]"       (gEinbruch) { channel="virtualdevice:contact:sicher:haustuer:state" }
+Switch  Haustuer_Test "Haustür öffnen"                { channel="virtualdevice:contact:sicher:haustuer:control" }
+Contact Terrasse     "Terrassentür [%s]"  (gEinbruch) { channel="virtualdevice:contact:sicher:terrasse:state" }
+Contact Rauch        "Rauch [%s]"         (gGefahr)   { channel="virtualdevice:contact:sicher:rauch:state" }
+Switch  Rauch_Test   "Rauch auslösen"                 { channel="virtualdevice:contact:sicher:rauch:control" }
+Contact Wasser       "Wasser [%s]"        (gGefahr)   { channel="virtualdevice:contact:sicher:wasser:state" }
+Switch  Alarm_Scharf "Alarmanlage scharf"
+String  Alarm_Meldung "Meldung [%s]"
+
+Group:Number:Power:SUM gVerbrauch "Gesamtverbrauch [%.0f W]"
+Switch       Waschmaschine "Waschmaschine"                         { channel="virtualdevice:plug:sicher:waschmaschine:power" }
+Number:Power Wasch_Last    "Waschmaschine [%.0f W]" (gVerbrauch)   { channel="virtualdevice:plug:sicher:waschmaschine:load" }
+Switch       Trockner      "Trockner"                              { channel="virtualdevice:plug:sicher:trockner:power" }
+Number:Power Trockner_Last "Trockner [%.0f W]"      (gVerbrauch)   { channel="virtualdevice:plug:sicher:trockner:load" }
+Switch       Wallbox       "Wallbox"                               { channel="virtualdevice:plug:sicher:wallbox:power" }
+Number:Power Wallbox_Last  "Wallbox [%.0f W]"       (gVerbrauch)   { channel="virtualdevice:plug:sicher:wallbox:load" }
+Number:Power Haus_Last     "Grundlast [%.0f W]"     (gVerbrauch)   { channel="virtualdevice:meter:sicher:zaehler:load" }
+Number:Power PV_Leistung   "PV [%.0f W]"                           { channel="virtualdevice:pv:sicher:dach:load" }
+Switch       Waesche_Wartet "Wäsche wartet auf Sonne"

@@ -1,0 +1,6 @@
+// Kapitel 13: drei gleich große Räume mit unterschiedlicher Dämmung, eine Winternacht im Zeitraffer
+Bridge virtualdevice:gateway:modell "Raummodell" [ updateInterval=5, timeFactor=360, startTime="2026-01-20T18:00", outdoorMean=-2, outdoorAmplitude=3, seed=1 ] {
+    Thing thermostat altbau  "Altbau (POOR)"   [ setpoint=21, insulation="POOR",   heaterPower=4 ]
+    Thing thermostat bestand "Bestand (NORMAL)" [ setpoint=21, insulation="NORMAL", heaterPower=4 ]
+    Thing thermostat neubau  "Neubau (GOOD)"   [ setpoint=21, insulation="GOOD",   heaterPower=4 ]
+}

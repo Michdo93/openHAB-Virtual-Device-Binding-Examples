@@ -1,0 +1,79 @@
+// erzeugt von haus.py – semantisches Modell für "Musterhaus"
+Group muster "Musterhaus" ["Building"]
+Group muster_EG "Erdgeschoss" (muster) ["Floor"]
+Group muster_Wohnzimmer "Wohnzimmer" (muster_EG) ["Room"]
+Group muster_Wohnzimmer_Licht "Licht Wohnzimmer" (muster_Wohnzimmer) ["Lightbulb"]
+Switch                 muster_Wohnzimmer_Licht_Power        "Licht Wohnzimmer" (muster_Wohnzimmer_Licht) ["Switch", "Light"] { channel="virtualdevice:light:muster:wohnzimmer_licht:power" }
+Dimmer                 muster_Wohnzimmer_Licht_Brightness   "Helligkeit Wohnzimmer" (muster_Wohnzimmer_Licht) ["Control", "Light"] { channel="virtualdevice:light:muster:wohnzimmer_licht:brightness" }
+Group muster_Wohnzimmer_Thermostat "Thermostat Wohnzimmer" (muster_Wohnzimmer) ["RadiatorControl"]
+Number:Temperature     muster_Wohnzimmer_Thermostat_Setpoint     "Soll Wohnzimmer" (muster_Wohnzimmer_Thermostat) ["Setpoint", "Temperature"] { channel="virtualdevice:thermostat:muster:wohnzimmer_thermostat:setpoint" }
+Number:Temperature     muster_Wohnzimmer_Thermostat_Temperature  "Ist Wohnzimmer" (muster_Wohnzimmer_Thermostat) ["Measurement", "Temperature"] { channel="virtualdevice:thermostat:muster:wohnzimmer_thermostat:temperature" }
+Dimmer                 muster_Wohnzimmer_Thermostat_Valve        "Ventil Wohnzimmer" (muster_Wohnzimmer_Thermostat) ["Status", "Opening"] { channel="virtualdevice:thermostat:muster:wohnzimmer_thermostat:valve" }
+Group muster_Wohnzimmer_Rollladen "Rollladen Wohnzimmer" (muster_Wohnzimmer) ["Blinds"]
+Rollershutter          muster_Wohnzimmer_Rollladen_Position     "Rollladen Wohnzimmer" (muster_Wohnzimmer_Rollladen) ["Control", "OpenLevel"] { channel="virtualdevice:shutter:muster:wohnzimmer_rollladen:position" }
+Group muster_Wohnzimmer_Sensor "Raumklima Wohnzimmer" (muster_Wohnzimmer) ["Sensor"]
+Number:Temperature     muster_Wohnzimmer_Sensor_Temperature  "Temperatur Wohnzimmer" (muster_Wohnzimmer_Sensor) ["Measurement", "Temperature"] { channel="virtualdevice:sensor:muster:wohnzimmer_sensor:temperature" }
+Number:Dimensionless   muster_Wohnzimmer_Sensor_Humidity     "Feuchte Wohnzimmer" (muster_Wohnzimmer_Sensor) ["Measurement", "Humidity"] { unit="%", channel="virtualdevice:sensor:muster:wohnzimmer_sensor:humidity" }
+Number:Dimensionless   muster_Wohnzimmer_Sensor_Co2          "CO2 Wohnzimmer" (muster_Wohnzimmer_Sensor) ["Measurement", "CO2"] { unit="ppm", channel="virtualdevice:sensor:muster:wohnzimmer_sensor:co2" }
+Group muster_Wohnzimmer_Fenster "Fenster Wohnzimmer" (muster_Wohnzimmer) ["Window"]
+Contact                muster_Wohnzimmer_Fenster_State        "Fenster Wohnzimmer" (muster_Wohnzimmer_Fenster) ["OpenState", "Opening"] { channel="virtualdevice:contact:muster:wohnzimmer_fenster:state" }
+Group muster_Kueche "Küche" (muster_EG) ["Room"]
+Group muster_Kueche_Licht "Licht Küche" (muster_Kueche) ["Lightbulb"]
+Switch                 muster_Kueche_Licht_Power        "Licht Küche" (muster_Kueche_Licht) ["Switch", "Light"] { channel="virtualdevice:light:muster:kueche_licht:power" }
+Dimmer                 muster_Kueche_Licht_Brightness   "Helligkeit Küche" (muster_Kueche_Licht) ["Control", "Light"] { channel="virtualdevice:light:muster:kueche_licht:brightness" }
+Group muster_Kueche_Rollladen "Rollladen Küche" (muster_Kueche) ["Blinds"]
+Rollershutter          muster_Kueche_Rollladen_Position     "Rollladen Küche" (muster_Kueche_Rollladen) ["Control", "OpenLevel"] { channel="virtualdevice:shutter:muster:kueche_rollladen:position" }
+Group muster_Kueche_Steckdose "Steckdose Küche" (muster_Kueche) ["PowerOutlet"]
+Switch                 muster_Kueche_Steckdose_Power        "Steckdose Küche" (muster_Kueche_Steckdose) ["Switch", "Power"] { channel="virtualdevice:plug:muster:kueche_steckdose:power" }
+Number:Power           muster_Kueche_Steckdose_Load         "Leistung Küche" (muster_Kueche_Steckdose) ["Measurement", "Power"] { channel="virtualdevice:plug:muster:kueche_steckdose:load" }
+Group muster_Flur "Flur" (muster_EG) ["Room"]
+Group muster_Flur_Licht "Licht Flur" (muster_Flur) ["Lightbulb"]
+Switch                 muster_Flur_Licht_Power        "Licht Flur" (muster_Flur_Licht) ["Switch", "Light"] { channel="virtualdevice:light:muster:flur_licht:power" }
+Dimmer                 muster_Flur_Licht_Brightness   "Helligkeit Flur" (muster_Flur_Licht) ["Control", "Light"] { channel="virtualdevice:light:muster:flur_licht:brightness" }
+Group muster_Flur_Bewegung "Bewegung Flur" (muster_Flur) ["MotionDetector"]
+Switch                 muster_Flur_Bewegung_Motion       "Bewegung Flur" (muster_Flur_Bewegung) ["Status", "Presence"] { channel="virtualdevice:motion:muster:flur_bewegung:motion" }
+Group muster_Flur_Haustuer "Haustür Flur" (muster_Flur) ["FrontDoor"]
+Contact                muster_Flur_Haustuer_State        "Haustür Flur" (muster_Flur_Haustuer) ["OpenState", "Opening"] { channel="virtualdevice:contact:muster:flur_haustuer:state" }
+Group muster_OG "Obergeschoss" (muster) ["Floor"]
+Group muster_Schlafzimmer "Schlafzimmer" (muster_OG) ["Room"]
+Group muster_Schlafzimmer_Licht "Licht Schlafzimmer" (muster_Schlafzimmer) ["Lightbulb"]
+Switch                 muster_Schlafzimmer_Licht_Power        "Licht Schlafzimmer" (muster_Schlafzimmer_Licht) ["Switch", "Light"] { channel="virtualdevice:light:muster:schlafzimmer_licht:power" }
+Dimmer                 muster_Schlafzimmer_Licht_Brightness   "Helligkeit Schlafzimmer" (muster_Schlafzimmer_Licht) ["Control", "Light"] { channel="virtualdevice:light:muster:schlafzimmer_licht:brightness" }
+Group muster_Schlafzimmer_Thermostat "Thermostat Schlafzimmer" (muster_Schlafzimmer) ["RadiatorControl"]
+Number:Temperature     muster_Schlafzimmer_Thermostat_Setpoint     "Soll Schlafzimmer" (muster_Schlafzimmer_Thermostat) ["Setpoint", "Temperature"] { channel="virtualdevice:thermostat:muster:schlafzimmer_thermostat:setpoint" }
+Number:Temperature     muster_Schlafzimmer_Thermostat_Temperature  "Ist Schlafzimmer" (muster_Schlafzimmer_Thermostat) ["Measurement", "Temperature"] { channel="virtualdevice:thermostat:muster:schlafzimmer_thermostat:temperature" }
+Dimmer                 muster_Schlafzimmer_Thermostat_Valve        "Ventil Schlafzimmer" (muster_Schlafzimmer_Thermostat) ["Status", "Opening"] { channel="virtualdevice:thermostat:muster:schlafzimmer_thermostat:valve" }
+Group muster_Schlafzimmer_Rollladen "Rollladen Schlafzimmer" (muster_Schlafzimmer) ["Blinds"]
+Rollershutter          muster_Schlafzimmer_Rollladen_Position     "Rollladen Schlafzimmer" (muster_Schlafzimmer_Rollladen) ["Control", "OpenLevel"] { channel="virtualdevice:shutter:muster:schlafzimmer_rollladen:position" }
+Group muster_Schlafzimmer_Fenster "Fenster Schlafzimmer" (muster_Schlafzimmer) ["Window"]
+Contact                muster_Schlafzimmer_Fenster_State        "Fenster Schlafzimmer" (muster_Schlafzimmer_Fenster) ["OpenState", "Opening"] { channel="virtualdevice:contact:muster:schlafzimmer_fenster:state" }
+Group muster_Bad "Bad" (muster_OG) ["Room"]
+Group muster_Bad_Licht "Licht Bad" (muster_Bad) ["Lightbulb"]
+Switch                 muster_Bad_Licht_Power        "Licht Bad" (muster_Bad_Licht) ["Switch", "Light"] { channel="virtualdevice:light:muster:bad_licht:power" }
+Dimmer                 muster_Bad_Licht_Brightness   "Helligkeit Bad" (muster_Bad_Licht) ["Control", "Light"] { channel="virtualdevice:light:muster:bad_licht:brightness" }
+Group muster_Bad_Thermostat "Thermostat Bad" (muster_Bad) ["RadiatorControl"]
+Number:Temperature     muster_Bad_Thermostat_Setpoint     "Soll Bad" (muster_Bad_Thermostat) ["Setpoint", "Temperature"] { channel="virtualdevice:thermostat:muster:bad_thermostat:setpoint" }
+Number:Temperature     muster_Bad_Thermostat_Temperature  "Ist Bad" (muster_Bad_Thermostat) ["Measurement", "Temperature"] { channel="virtualdevice:thermostat:muster:bad_thermostat:temperature" }
+Dimmer                 muster_Bad_Thermostat_Valve        "Ventil Bad" (muster_Bad_Thermostat) ["Status", "Opening"] { channel="virtualdevice:thermostat:muster:bad_thermostat:valve" }
+Group muster_Bad_Sensor "Raumklima Bad" (muster_Bad) ["Sensor"]
+Number:Temperature     muster_Bad_Sensor_Temperature  "Temperatur Bad" (muster_Bad_Sensor) ["Measurement", "Temperature"] { channel="virtualdevice:sensor:muster:bad_sensor:temperature" }
+Number:Dimensionless   muster_Bad_Sensor_Humidity     "Feuchte Bad" (muster_Bad_Sensor) ["Measurement", "Humidity"] { unit="%", channel="virtualdevice:sensor:muster:bad_sensor:humidity" }
+Number:Dimensionless   muster_Bad_Sensor_Co2          "CO2 Bad" (muster_Bad_Sensor) ["Measurement", "CO2"] { unit="ppm", channel="virtualdevice:sensor:muster:bad_sensor:co2" }
+Group muster_Buero "Büro" (muster_OG) ["Room"]
+Group muster_Buero_Licht "Licht Büro" (muster_Buero) ["Lightbulb"]
+Switch                 muster_Buero_Licht_Power        "Licht Büro" (muster_Buero_Licht) ["Switch", "Light"] { channel="virtualdevice:light:muster:buero_licht:power" }
+Dimmer                 muster_Buero_Licht_Brightness   "Helligkeit Büro" (muster_Buero_Licht) ["Control", "Light"] { channel="virtualdevice:light:muster:buero_licht:brightness" }
+Group muster_Buero_Thermostat "Thermostat Büro" (muster_Buero) ["RadiatorControl"]
+Number:Temperature     muster_Buero_Thermostat_Setpoint     "Soll Büro" (muster_Buero_Thermostat) ["Setpoint", "Temperature"] { channel="virtualdevice:thermostat:muster:buero_thermostat:setpoint" }
+Number:Temperature     muster_Buero_Thermostat_Temperature  "Ist Büro" (muster_Buero_Thermostat) ["Measurement", "Temperature"] { channel="virtualdevice:thermostat:muster:buero_thermostat:temperature" }
+Dimmer                 muster_Buero_Thermostat_Valve        "Ventil Büro" (muster_Buero_Thermostat) ["Status", "Opening"] { channel="virtualdevice:thermostat:muster:buero_thermostat:valve" }
+Group muster_Buero_Sensor "Raumklima Büro" (muster_Buero) ["Sensor"]
+Number:Temperature     muster_Buero_Sensor_Temperature  "Temperatur Büro" (muster_Buero_Sensor) ["Measurement", "Temperature"] { channel="virtualdevice:sensor:muster:buero_sensor:temperature" }
+Number:Dimensionless   muster_Buero_Sensor_Humidity     "Feuchte Büro" (muster_Buero_Sensor) ["Measurement", "Humidity"] { unit="%", channel="virtualdevice:sensor:muster:buero_sensor:humidity" }
+Number:Dimensionless   muster_Buero_Sensor_Co2          "CO2 Büro" (muster_Buero_Sensor) ["Measurement", "CO2"] { unit="ppm", channel="virtualdevice:sensor:muster:buero_sensor:co2" }
+Group muster_Buero_Steckdose "Steckdose Büro" (muster_Buero) ["PowerOutlet"]
+Switch                 muster_Buero_Steckdose_Power        "Steckdose Büro" (muster_Buero_Steckdose) ["Switch", "Power"] { channel="virtualdevice:plug:muster:buero_steckdose:power" }
+Number:Power           muster_Buero_Steckdose_Load         "Leistung Büro" (muster_Buero_Steckdose) ["Measurement", "Power"] { channel="virtualdevice:plug:muster:buero_steckdose:load" }
+Group muster_Energie "Energie" (muster) ["Utility"]
+Number:Power muster_Hauslast "Hauslast" (muster_Energie) ["Measurement", "Power"] { channel="virtualdevice:meter:muster:zaehler:load" }
+Number:Power muster_PV "PV-Leistung" (muster_Energie) ["Measurement", "Power"] { channel="virtualdevice:pv:muster:dach:load" }

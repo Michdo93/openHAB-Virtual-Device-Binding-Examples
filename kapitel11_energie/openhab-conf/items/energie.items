@@ -1,0 +1,10 @@
+// Kapitel 11: Verbrauch, Erzeugung, Netz und ein Speicher, den eine Regel nachbildet
+DateTime      Sim_Zeit        "Simulationszeit [%1$tH:%1$tM]" { channel="virtualdevice:gateway:energie:simulationTime" }
+Number:Power  Haus_Last       "Verbrauch [%.0f W]"            { channel="virtualdevice:meter:energie:zaehler:load" }
+Number:Energy Haus_Zaehler    "Zähler [%.2f kWh]"             { channel="virtualdevice:meter:energie:zaehler:energy" }
+Number:Power  PV_Leistung     "Erzeugung [%.0f W]"            { channel="virtualdevice:pv:energie:dach:load" }
+Number:Energy PV_Ertrag       "Ertrag [%.2f kWh]"             { channel="virtualdevice:pv:energie:dach:energy" }
+Number:Power  Netz_Bezug      "Netzbezug [%.0f W]"
+Number:Power  Netz_Einspeisung "Einspeisung [%.0f W]"
+Number        Speicher_SOC    "Speicher [%.0f %%]"
+Number:Power  Speicher_Leistung "Speicher [%.0f W]"

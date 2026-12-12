@@ -1,0 +1,23 @@
+// Kapitel 4: Items zu den Geräten aus Kapitel 3
+Group gKatalog "Gerätekatalog"
+
+DateTime             Sim_Zeit        "Simulationszeit [%1$tH:%1$tM]"   (gKatalog) { channel="virtualdevice:gateway:katalog:simulationTime" }
+Number:Temperature   Sim_Aussen      "Außen [%.1f °C]"                 (gKatalog) { channel="virtualdevice:gateway:katalog:outdoorTemperature" }
+
+Switch               Licht_Schalter  "Deckenlicht"                     (gKatalog) { channel="virtualdevice:light:katalog:licht:power" }
+Dimmer               Licht_Dimmer    "Helligkeit [%d %%]"              (gKatalog) { channel="virtualdevice:light:katalog:licht:brightness" }
+Number:Power         Licht_Leistung  "Leistung Licht [%.1f W]"         (gKatalog) { channel="virtualdevice:light:katalog:licht:load" }
+
+Switch               Kaffee_Schalter "Kaffeemaschine"                  (gKatalog) { channel="virtualdevice:plug:katalog:steckdose:power" }
+Number:Power         Kaffee_Leistung "Leistung Kaffee [%.0f W]"        (gKatalog) { channel="virtualdevice:plug:katalog:steckdose:load" }
+
+Number:Temperature   Bad_Soll        "Soll Bad [%.1f °C]"              (gKatalog) { channel="virtualdevice:thermostat:katalog:thermostat:setpoint" }
+Number:Temperature   Bad_Ist         "Ist Bad [%.1f °C]"               (gKatalog) { channel="virtualdevice:thermostat:katalog:thermostat:temperature" }
+Dimmer               Bad_Ventil      "Ventil Bad [%d %%]"              (gKatalog) { channel="virtualdevice:thermostat:katalog:thermostat:valve" }
+
+Rollershutter        Kueche_Rollladen "Rollladen Küche [%d %%]"        (gKatalog) { channel="virtualdevice:shutter:katalog:rollladen:position" }
+Contact              Haustuer        "Haustür [%s]"                    (gKatalog) { channel="virtualdevice:contact:katalog:haustuer:state" }
+Switch               Flur_Bewegung   "Bewegung Flur"                   (gKatalog) { channel="virtualdevice:motion:katalog:flur:motion" }
+Number:Dimensionless Buero_CO2       "CO₂ Büro [%d ppm]"               (gKatalog) { unit="ppm", channel="virtualdevice:sensor:katalog:buero:co2" }
+Number:Power         Haus_Last       "Hauslast [%.0f W]"               (gKatalog) { channel="virtualdevice:meter:katalog:zaehler:load" }
+Number:Power         PV_Leistung     "PV [%.0f W]"                     (gKatalog) { channel="virtualdevice:pv:katalog:dach:load" }

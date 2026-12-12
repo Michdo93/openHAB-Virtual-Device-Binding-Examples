@@ -1,0 +1,6 @@
+// Kapitel 14: Werte, Ausfall-Schalter und Verbindung des Gateways
+Number:Temperature WZ_Temp          "Wohnzimmer [%.1f °C]" { channel="virtualdevice:sensor:stoer:wohnzimmer:temperature" }
+Switch             Kuehlschrank     "Kühlschrank"           { channel="virtualdevice:plug:stoer:kuehlschrank:power" }
+Switch             Kuehlschrank_Defekt "Kühlschrank defekt" { channel="virtualdevice:plug:stoer:kuehlschrank:fault" }
+Switch             Decke_Licht      "Deckenlicht"           { channel="virtualdevice:light:stoer:decke:power" }
+Switch             Gateway_Online   "Gateway verbunden"     { channel="virtualdevice:gateway:stoer:connected" }

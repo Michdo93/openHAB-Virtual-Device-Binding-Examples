@@ -1,0 +1,7 @@
+// Kapitel 12: dieselben Geräte in drei Häusern
+Switch       A_Bewegung "Bewegung A" { channel="virtualdevice:motion:a:flur:motion" }
+Number:Power A_Last     "Last A [%.0f W]" { channel="virtualdevice:meter:a:zaehler:load" }
+Switch       B_Bewegung "Bewegung B" { channel="virtualdevice:motion:b:flur:motion" }
+Number:Power B_Last     "Last B [%.0f W]" { channel="virtualdevice:meter:b:zaehler:load" }
+Switch       C_Bewegung "Bewegung C" { channel="virtualdevice:motion:c:flur:motion" }
+Number:Power C_Last     "Last C [%.0f W]" { channel="virtualdevice:meter:c:zaehler:load" }

@@ -1,0 +1,9 @@
+// Kapitel 7: Fenster offen -> Ventil zu
+rule "Fenster offen: Heizung aus"
+when
+    Item WZ_Fenster changed
+then
+    WZ_FensterAuf.sendCommand(if (WZ_Fenster.state == OPEN) ON else OFF)
+    logInfo("heizung", "Fenster {}: Fenster-auf-Erkennung {}", WZ_Fenster.state,
+            if (WZ_Fenster.state == OPEN) "an" else "aus")
+end

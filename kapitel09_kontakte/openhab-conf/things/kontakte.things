@@ -1,0 +1,7 @@
+// Kapitel 9: Haustür, Fenster und Bewegungsmelder mit Flurlicht
+Bridge virtualdevice:gateway:flur "Eingangsbereich" [ updateInterval=2 ] {
+    Thing contact haustuer "Haustür"
+    Thing contact fenster  "Fenster Gäste-WC" [ changeRate=0 ]
+    Thing motion  flur     "Bewegung Flur"   [ holdTime=10 ]
+    Thing light   flur     "Flurlicht"       [ maxLoad=5 ]
+}

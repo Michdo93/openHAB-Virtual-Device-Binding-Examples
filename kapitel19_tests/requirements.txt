@@ -1,0 +1,3 @@
+python-openhab-rest-client>=22.0.0
+openhab-test-suite>=22.0.2
+pytest>=8

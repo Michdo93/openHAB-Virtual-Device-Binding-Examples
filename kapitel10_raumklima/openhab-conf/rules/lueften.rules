@@ -1,0 +1,14 @@
+// Kapitel 10: Lüftungshinweis nach CO2-Gehalt
+rule "Lüftungshinweis"
+when
+    Item WZ_CO2 changed
+then
+    val ppm = (WZ_CO2.state as QuantityType<Number>).doubleValue
+    if (ppm > 1000 && Lueften.state != ON) {
+        Lueften.postUpdate(ON)
+        logInfo("klima", "CO2 im Wohnzimmer bei {} ppm – bitte lüften ({})", ppm, Sim_Zeit.state)
+    } else if (ppm < 800 && Lueften.state == ON) {
+        Lueften.postUpdate(OFF)
+        logInfo("klima", "CO2 wieder bei {} ppm ({})", ppm, Sim_Zeit.state)
+    }
+end

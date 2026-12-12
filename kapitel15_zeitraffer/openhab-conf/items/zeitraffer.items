@@ -1,0 +1,9 @@
+// Kapitel 15: Werte über einen ganzen Tag
+DateTime             Sim_Zeit   "Simulationszeit [%1$tH:%1$tM]" { channel="virtualdevice:gateway:tag:simulationTime" }
+Number:Temperature   Aussen     "Außen [%.1f °C]"       { channel="virtualdevice:gateway:tag:outdoorTemperature" }
+Number:Power         PV         "PV [%.0f W]"            { channel="virtualdevice:pv:tag:dach:load" }
+Number:Energy        PV_Ertrag  "PV-Ertrag [%.1f kWh]"   { channel="virtualdevice:pv:tag:dach:energy" }
+Number:Power         Last       "Verbrauch [%.0f W]"     { channel="virtualdevice:meter:tag:zaehler:load" }
+Number:Energy        Zaehler    "Zähler [%.1f kWh]"      { channel="virtualdevice:meter:tag:zaehler:energy" }
+Switch               Bewegung   "Bewegung Flur"          { channel="virtualdevice:motion:tag:flur:motion" }
+Number:Dimensionless CO2        "CO₂ [%d ppm]"           { unit="ppm", channel="virtualdevice:sensor:tag:wohnzimmer:co2" }

@@ -1,0 +1,6 @@
+// Kapitel 21: Bedienelemente für die Vorführung – Störungen und Auslöser im Musterhaus
+Switch Demo_Fenster_Auf    "Fenster Wohnzimmer öffnen"   { channel="virtualdevice:contact:muster:wohnzimmer_fenster:control" }
+Switch Demo_Haustuer_Auf   "Haustür öffnen"              { channel="virtualdevice:contact:muster:flur_haustuer:control" }
+Switch Demo_Bewegung       "Bewegung im Flur"            { channel="virtualdevice:motion:muster:flur_bewegung:control" }
+Switch Demo_Klima_Defekt   "Klimasensor Wohnzimmer defekt" { channel="virtualdevice:sensor:muster:wohnzimmer_sensor:fault" }
+Switch Demo_Gateway        "Gateway verbunden"           { channel="virtualdevice:gateway:muster:connected" }

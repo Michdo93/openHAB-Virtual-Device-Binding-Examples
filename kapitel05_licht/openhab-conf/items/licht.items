@@ -1,0 +1,13 @@
+// Kapitel 5: Leuchten, Gruppen und eine Szene
+Group:Switch:OR(ON,OFF)  gLicht         "Licht im Wohnbereich [%s]"
+Group:Number:Power:SUM   gLichtLeistung "Leistung Licht gesamt [%.1f W]"
+
+Dimmer       Decke_Dimmer   "Deckenlicht [%d %%]"   (gLicht)         { channel="virtualdevice:light:licht:decke:brightness" }
+Number:Power Decke_Leistung "Deckenlicht [%.1f W]"  (gLichtLeistung) { channel="virtualdevice:light:licht:decke:load" }
+Dimmer       Essen_Dimmer   "Esstisch [%d %%]"      (gLicht)         { channel="virtualdevice:light:licht:essen:brightness" }
+Number:Power Essen_Leistung "Esstisch [%.1f W]"     (gLichtLeistung) { channel="virtualdevice:light:licht:essen:load" }
+Dimmer       Lesen_Dimmer   "Leselampe [%d %%]"     (gLicht)         { channel="virtualdevice:light:licht:lesen:brightness" }
+Color        Lesen_Farbe    "Leselampe Farbe"                        { channel="virtualdevice:light:licht:lesen:color" }
+Number:Power Lesen_Leistung "Leselampe [%.1f W]"    (gLichtLeistung) { channel="virtualdevice:light:licht:lesen:load" }
+
+Number       Licht_Szene    "Szene [%d]"

@@ -1,0 +1,12 @@
+// Kapitel 18: Melder und große Verbraucher an einem sonnigen Samstag (1 s = 1 min)
+Bridge virtualdevice:gateway:sicher "Sicherheit und Energie" [ updateInterval=2, timeFactor=60, startTime="2026-05-16T11:00", seed=18 ] {
+    Thing contact haustuer    "Haustür"
+    Thing contact terrasse    "Terrassentür"
+    Thing contact rauch       "Rauchmelder Flur"
+    Thing contact wasser      "Wassermelder Keller"
+    Thing plug    waschmaschine "Waschmaschine" [ ratedPower=2000 ]
+    Thing plug    trockner    "Trockner"        [ ratedPower=2500 ]
+    Thing plug    wallbox     "Wallbox"         [ ratedPower=11000 ]
+    Thing meter   zaehler     "Stromzähler"     [ annualConsumption=4000 ]
+    Thing pv      dach        "PV-Anlage"       [ peakPower=9.8 ]
+}

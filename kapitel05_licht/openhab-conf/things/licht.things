@@ -1,0 +1,6 @@
+// Kapitel 5: drei Leuchten im Wohnbereich
+Bridge virtualdevice:gateway:licht "Wohnbereich" [ updateInterval=5 ] {
+    Thing light decke  "Deckenlicht Wohnzimmer" [ maxLoad=12 ]
+    Thing light essen  "Pendelleuchte Esstisch" [ maxLoad=8 ]
+    Thing light lesen  "Leselampe"              [ maxLoad=6, initialBrightness=40 ]
+}

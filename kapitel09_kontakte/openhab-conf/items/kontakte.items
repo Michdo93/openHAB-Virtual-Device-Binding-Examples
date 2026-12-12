@@ -1,0 +1,7 @@
+// Kapitel 9: Kontakte und Bewegung
+Contact Haustuer        "Haustür [%s]"           { channel="virtualdevice:contact:flur:haustuer:state" }
+Switch  Haustuer_Test   "Haustür öffnen (Test)"  { channel="virtualdevice:contact:flur:haustuer:control" }
+Contact WC_Fenster      "Fenster WC [%s]"        { channel="virtualdevice:contact:flur:fenster:state" }
+Switch  Flur_Bewegung   "Bewegung Flur"          { channel="virtualdevice:motion:flur:flur:motion" }
+Switch  Flur_Ausloesen  "Bewegung auslösen"      { channel="virtualdevice:motion:flur:flur:control" }
+Switch  Flur_Licht      "Flurlicht"              { channel="virtualdevice:light:flur:flur:power" }

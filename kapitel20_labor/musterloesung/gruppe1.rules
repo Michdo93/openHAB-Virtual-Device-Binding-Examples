@@ -1,0 +1,21 @@
+// Kapitel 20: Musterlösung zu Aufgabe 1 für Gruppe 1
+var QuantityType<?> merkeSoll = null
+
+rule "G1 Fenster offen"
+when
+    Item G1_Fenster changed
+then
+    if (G1_Fenster.state == OPEN) {
+        merkeSoll = G1_Soll.state as QuantityType<?>
+        G1_Soll.sendCommand("12 °C")
+    } else if (merkeSoll !== null) {
+        G1_Soll.sendCommand(merkeSoll.toString)
+    }
+end
+
+rule "G1 Licht nach Bewegung"
+when
+    Item G1_Bewegung changed
+then
+    G1_Licht.sendCommand(G1_Bewegung.state.toString)
+end

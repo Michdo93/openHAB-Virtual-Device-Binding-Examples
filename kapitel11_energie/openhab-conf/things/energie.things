@@ -1,0 +1,5 @@
+// Kapitel 11: Hausanschluss mit PV-Anlage, ein Sommertag im Zeitraffer (1 s = 6 min)
+Bridge virtualdevice:gateway:energie "Energie" [ updateInterval=5, timeFactor=360, startTime="2026-06-21T00:00", seed=8 ] {
+    Thing meter zaehler "Stromzähler"  [ annualConsumption=4500 ]
+    Thing pv    dach    "PV-Anlage"    [ peakPower=9.8 ]
+}

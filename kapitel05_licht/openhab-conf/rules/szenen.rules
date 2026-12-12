@@ -1,0 +1,22 @@
+// Kapitel 5: Lichtszenen für den Wohnbereich
+rule "Lichtszene"
+when
+    Item Licht_Szene received command
+then
+    switch (receivedCommand as Number).intValue {
+        case 0: {                        // alles aus
+            gLicht.members.forEach[ i | i.sendCommand(OFF) ]
+        }
+        case 1: {                        // Fernsehen: gedämpft und warm
+            Decke_Dimmer.sendCommand(15)
+            Essen_Dimmer.sendCommand(OFF)
+            Lesen_Farbe.sendCommand("30,70,40")
+        }
+        case 2: {                        // Essen: Esstisch hell, Rest dezent
+            Decke_Dimmer.sendCommand(30)
+            Essen_Dimmer.sendCommand(100)
+            Lesen_Dimmer.sendCommand(OFF)
+        }
+    }
+    logInfo("szenen", "Szene {} aktiv", receivedCommand)
+end

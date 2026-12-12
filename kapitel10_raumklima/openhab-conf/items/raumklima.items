@@ -1,0 +1,9 @@
+// Kapitel 10: Temperatur, Feuchte, CO2 und Außentemperatur
+DateTime             Sim_Zeit     "Simulationszeit [%1$tH:%1$tM]" { channel="virtualdevice:gateway:klima:simulationTime" }
+Number:Temperature   Aussen       "Außen [%.1f °C]"               { channel="virtualdevice:gateway:klima:outdoorTemperature" }
+Number:Temperature   WZ_Temp      "Wohnzimmer [%.1f °C]"          { channel="virtualdevice:sensor:klima:wohnzimmer:temperature" }
+Number:Dimensionless WZ_Feuchte   "Wohnzimmer [%d %%]"            { unit="%", channel="virtualdevice:sensor:klima:wohnzimmer:humidity" }
+Number:Dimensionless WZ_CO2       "Wohnzimmer [%d ppm]"           { unit="ppm", channel="virtualdevice:sensor:klima:wohnzimmer:co2" }
+Number:Dimensionless Bad_Feuchte  "Bad [%d %%]"                   { unit="%", channel="virtualdevice:sensor:klima:bad:humidity" }
+Number:Dimensionless Buero_CO2    "Büro [%d ppm]"                 { unit="ppm", channel="virtualdevice:sensor:klima:buero:co2" }
+Switch               Lueften      "Bitte lüften"

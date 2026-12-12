@@ -1,0 +1,13 @@
+// Kapitel 13: Ist-Temperatur und Ventil je Raum
+DateTime           Sim_Zeit       "Simulationszeit [%1$tH:%1$tM]" { channel="virtualdevice:gateway:modell:simulationTime" }
+Number:Temperature Aussen         "Außen [%.1f °C]"  { channel="virtualdevice:gateway:modell:outdoorTemperature" }
+Number:Temperature Altbau_Ist     "Altbau [%.1f °C]" { channel="virtualdevice:thermostat:modell:altbau:temperature" }
+Dimmer             Altbau_Ventil  "Altbau Ventil"    { channel="virtualdevice:thermostat:modell:altbau:valve" }
+Number:Temperature Altbau_Soll    "Altbau Soll"      (gSoll) { channel="virtualdevice:thermostat:modell:altbau:setpoint" }
+Number:Temperature Bestand_Ist    "Bestand [%.1f °C]" { channel="virtualdevice:thermostat:modell:bestand:temperature" }
+Dimmer             Bestand_Ventil "Bestand Ventil"   { channel="virtualdevice:thermostat:modell:bestand:valve" }
+Number:Temperature Bestand_Soll   "Bestand Soll"     (gSoll) { channel="virtualdevice:thermostat:modell:bestand:setpoint" }
+Number:Temperature Neubau_Ist     "Neubau [%.1f °C]" { channel="virtualdevice:thermostat:modell:neubau:temperature" }
+Dimmer             Neubau_Ventil  "Neubau Ventil"    { channel="virtualdevice:thermostat:modell:neubau:valve" }
+Number:Temperature Neubau_Soll    "Neubau Soll"      (gSoll) { channel="virtualdevice:thermostat:modell:neubau:setpoint" }
+Group:Number:Temperature gSoll "Alle Sollwerte"

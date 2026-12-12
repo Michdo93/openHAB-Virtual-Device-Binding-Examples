@@ -1,0 +1,57 @@
+// Kapitel 17: ein Tagesablauf, der der Simulationszeit folgt
+// Die Phasen hängen an der simulierten Uhrzeit, nicht an der Uhr des Servers –
+// so läuft derselbe Ablauf in Echtzeit und im Zeitraffer.
+
+rule "Tagesphase aus der Simulationszeit"
+when
+    Item Sim_Zeit changed
+then
+    val z = (Sim_Zeit.state as DateTimeType).getZonedDateTime(java.time.ZoneId.systemDefault)
+    val minuten = z.getHour * 60 + z.getMinute
+    var phase = "Nacht"
+    if (minuten >= 6 * 60 + 30 && minuten < 8 * 60)        phase = "Morgen"
+    else if (minuten >= 8 * 60 && minuten < 17 * 60)       phase = "Abwesend"
+    else if (minuten >= 17 * 60 && minuten < 21 * 60 + 30) phase = "Abend"
+    else if (minuten >= 21 * 60 + 30 && minuten < 23 * 60) phase = "Spätabend"
+    if (Tagesphase.state.toString != phase) {
+        Tagesphase.postUpdate(phase)
+    }
+end
+
+rule "Tagesphase umsetzen"
+when
+    Item Tagesphase changed
+then
+    val urlaub = Urlaub.state == ON
+    switch (Tagesphase.state.toString) {
+        case "Morgen": {
+            Anwesend.postUpdate(if (urlaub) OFF else ON)
+            if (!urlaub) { SZ_Licht.sendCommand(40)  WZ_Soll.sendCommand(21) }
+            gRolllaeden.members.forEach[ r | r.sendCommand(UP) ]
+        }
+        case "Abwesend": {
+            Anwesend.postUpdate(OFF)
+            SZ_Licht.sendCommand(OFF)
+            WZ_Licht.sendCommand(OFF)
+            WZ_Soll.sendCommand(18)
+        }
+        case "Abend": {
+            Anwesend.postUpdate(if (urlaub) OFF else ON)
+            // im Urlaub: Licht trotzdem an – Anwesenheitssimulation
+            WZ_Licht.sendCommand(if (urlaub) 50 + (Math.random * 30).intValue else 70)
+            if (!urlaub) WZ_Soll.sendCommand(21)
+        }
+        case "Spätabend": {
+            gRolllaeden.members.forEach[ r | r.sendCommand(DOWN) ]
+            WZ_Licht.sendCommand(30)
+            SZ_Licht.sendCommand(if (urlaub) 20 else 50)
+        }
+        case "Nacht": {
+            WZ_Licht.sendCommand(OFF)
+            SZ_Licht.sendCommand(OFF)
+            WZ_Soll.sendCommand(17)
+        }
+    }
+    logInfo("alltag", "{} {}: {}", Sim_Zeit.state.format("%1$tH:%1$tM"), Tagesphase.state,
+            if (urlaub) "Urlaubsmodus" else "normaler Tag")
+end

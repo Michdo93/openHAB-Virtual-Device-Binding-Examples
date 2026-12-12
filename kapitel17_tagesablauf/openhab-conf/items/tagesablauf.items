@@ -1,0 +1,12 @@
+// Kapitel 17: Bewohner, Tagesphasen und Urlaub
+DateTime           Sim_Zeit       "Simulationszeit [%1$tH:%1$tM]" { channel="virtualdevice:gateway:alltag:simulationTime" }
+String             Tagesphase     "Tagesphase [%s]"
+Switch             Anwesend       "Jemand zu Hause"
+Switch             Urlaub         "Urlaubsmodus"
+Group:Rollershutter gRolllaeden   "Rollläden"
+Dimmer             WZ_Licht       "Licht Wohnzimmer [%d %%]"     { channel="virtualdevice:light:alltag:wohnzimmer:brightness" }
+Dimmer             SZ_Licht       "Licht Schlafzimmer [%d %%]"   { channel="virtualdevice:light:alltag:schlafzimmer:brightness" }
+Rollershutter      WZ_Rollladen   "Rollladen Wohnzimmer [%d %%]" (gRolllaeden) { channel="virtualdevice:shutter:alltag:wohnzimmer:position" }
+Rollershutter      SZ_Rollladen   "Rollladen Schlafzimmer [%d %%]" (gRolllaeden) { channel="virtualdevice:shutter:alltag:schlafzimmer:position" }
+Number:Temperature WZ_Soll        "Soll Wohnzimmer [%.1f °C]"    { channel="virtualdevice:thermostat:alltag:wohnzimmer:setpoint" }
+Number:Temperature WZ_Ist         "Ist Wohnzimmer [%.1f °C]"     { channel="virtualdevice:thermostat:alltag:wohnzimmer:temperature" }

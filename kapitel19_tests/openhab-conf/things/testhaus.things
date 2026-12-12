@@ -1,0 +1,8 @@
+// Kapitel 19: ein kleines Testhaus für automatische Regeltests
+Bridge virtualdevice:gateway:test "Testhaus" [ updateInterval=1, seed=19 ] {
+    Thing motion     flur       "Bewegung Flur"   [ holdTime=5 ]
+    Thing light      flur       "Flurlicht"
+    Thing contact    fenster    "Fenster Wohnzimmer"
+    Thing thermostat wohnzimmer "Thermostat Wohnzimmer"
+    Thing plug       kuehlschrank "Kühlschrank"   [ ratedPower=120 ]
+}

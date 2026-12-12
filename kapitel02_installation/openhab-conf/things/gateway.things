@@ -1,0 +1,2 @@
+// Kapitel 2: nur das virtuelle Gateway – die Geräte kommen über die Inbox
+Bridge virtualdevice:gateway:haus "Virtuelles Haus" [ updateInterval=10 ]

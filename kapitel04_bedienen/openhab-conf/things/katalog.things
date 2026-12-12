@@ -1,0 +1,12 @@
+// Kapitel 3: je ein Gerät jedes Typs hinter einem Gateway
+Bridge virtualdevice:gateway:katalog "Gerätekatalog" [ updateInterval=10, seed=3 ] {
+    Thing light      licht      "Deckenlicht"        [ maxLoad=12 ]
+    Thing plug       steckdose  "Kaffeemaschine"     [ ratedPower=1200 ]
+    Thing thermostat thermostat "Thermostat Bad"     [ setpoint=22, insulation="POOR" ]
+    Thing shutter    rollladen  "Rollladen Küche"    [ travelTime=18 ]
+    Thing contact    haustuer   "Haustür"
+    Thing motion     flur       "Bewegung Flur"      [ changeRate=20 ]
+    Thing sensor     buero      "Raumklima Büro"
+    Thing meter      zaehler    "Stromzähler"        [ annualConsumption=3500 ]
+    Thing pv         dach       "PV-Anlage"          [ peakPower=9.8 ]
+}

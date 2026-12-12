@@ -1,0 +1,9 @@
+// Kapitel 22: Items bleiben gleich – nur der Channel wechselt
+Dimmer             WZ_Licht "Deckenlicht [%d %%]" ["Control", "Light"]
+    { channel="virtualdevice:light:haus:wohnzimmer:brightness" }
+//  { channel="shelly:shellybulbduo:wohnzimmer:white#brightness" }
+
+Number:Temperature WZ_Soll  "Soll [%.1f °C]" ["Setpoint", "Temperature"]
+    { channel="virtualdevice:thermostat:haus:wohnzimmer:setpoint" }
+Number:Temperature WZ_Ist   "Ist [%.1f °C]"  ["Measurement", "Temperature"]
+    { channel="virtualdevice:thermostat:haus:wohnzimmer:temperature" }

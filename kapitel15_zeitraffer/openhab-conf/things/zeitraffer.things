@@ -1,0 +1,7 @@
+// Kapitel 15: der längste Tag des Jahres in vier Minuten (1 s = 6 min)
+Bridge virtualdevice:gateway:tag "Ein Tag im Zeitraffer" [ updateInterval=2, timeFactor=360, startTime="2026-06-21T00:00", seed=9 ] {
+    Thing pv      dach    "PV-Anlage"   [ peakPower=9.8 ]
+    Thing meter   zaehler "Stromzähler" [ annualConsumption=3500 ]
+    Thing motion  flur    "Bewegung Flur" [ changeRate=15, holdTime=600 ]
+    Thing sensor  wohnzimmer "Klima Wohnzimmer"
+}

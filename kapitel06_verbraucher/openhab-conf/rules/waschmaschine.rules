@@ -1,0 +1,36 @@
+// Kapitel 6: ein Waschprogramm aus Heizphasen und Pausen (verkürzt auf Sekunden)
+var Timer programm = null
+val phasen = newArrayList("Aufheizen", "Waschen", "Aufheizen", "Spülen", "Schleudern")
+val heizen = newArrayList(true, false, true, false, false)
+var int schritt = 0
+
+rule "Waschprogramm starten"
+when
+    Item Wasch_Start received command ON
+then
+    schritt = 0
+    programm?.cancel
+    programm = createTimer(now, [ |
+        if (schritt < phasen.size) {
+            Wasch_Phase.postUpdate(phasen.get(schritt))
+            Wasch_Steckdose.sendCommand(if (heizen.get(schritt)) ON else OFF)
+            schritt = schritt + 1
+            programm.reschedule(now.plusSeconds(6))
+        } else {
+            Wasch_Steckdose.sendCommand(OFF)
+            Wasch_Phase.postUpdate("Fertig")
+            Wasch_Start.postUpdate(OFF)
+            logInfo("wasch", "Waschprogramm beendet")
+        }
+    ])
+end
+
+rule "Fernseher im Standby vergessen"
+when
+    Item TV_Leistung changed
+then
+    val watt = (TV_Leistung.state as QuantityType<Number>).doubleValue
+    if (watt > 0 && watt < 100 && now.getHour >= 23) {
+        logInfo("standby", "Fernseher läuft noch mit {} W", watt)
+    }
+end
